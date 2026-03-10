@@ -1,0 +1,64 @@
+# Исходный код (не нужен в готовом образе)
+src/
+src/main/
+src/test/
+
+# Собранные классы (не нужны, есть jar)
+target/classes/
+target/test-classes/
+
+# Файлы сборки Maven
+.mvn/
+mvnw
+mvnw.cmd
+pom.xml
+pom.xml.versionsBackup
+
+# IDE файлы (ваши личные настройки)
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+.settings/
+.vscode/
+
+# Логи
+*.log
+logs/
+
+# Базы данных
+*.db
+*.h2.db
+
+# Временные файлы
+*.tmp
+*.temp
+*~
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Docker файлы (чтобы не копировать самих себя)
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# Секреты
+.env
+*.env
+
+# README и документация
+README.md
+LICENSE
+
+# Тестовые отчеты
+test-output/
+surefire-reports/
+
+# Системные файлы
+.DS_Store
+Thumbs.db
+desktop.ini
