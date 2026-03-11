@@ -30,6 +30,11 @@ telegram:
 scheduler:
   pool-size: 10
 
+app:
+  mail:
+    from: maks.atamanov05@mail.ru
+
+
 
 
 

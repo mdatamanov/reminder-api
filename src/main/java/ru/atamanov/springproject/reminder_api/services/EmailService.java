@@ -5,27 +5,32 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
+import ru.atamanov.springproject.reminder_api.dto.EmailDto;
+import ru.atamanov.springproject.reminder_api.dto.EmailMapper;
 
 @Service
 public class EmailService {
 
     private final JavaMailSender mailSender;
+    private final EmailMapper emailMapper;
 
-    @Value("${spring.mail.username}")
+    @Value("${app.mail.from}")
     private String fromEmail;
 
     @Autowired
-    public EmailService(JavaMailSender mailSender) {
+    public EmailService(JavaMailSender mailSender,  EmailMapper emailMapper) {
         this.mailSender = mailSender;
+        this.emailMapper = emailMapper;
     }
 
     public void sendReminderEmail(String toEmail, String subject, String message) {
         try {
-            SimpleMailMessage email = new SimpleMailMessage();
-            email.setFrom(fromEmail);
-            email.setTo(toEmail);
-            email.setSubject(subject);
-            email.setText(message);
+            EmailDto dto = new EmailDto();
+            dto.setTo(toEmail);
+            dto.setSubject(subject);
+            dto.setText(message);
+
+            SimpleMailMessage email = emailMapper.toMessage(dto, fromEmail);
 
             mailSender.send(email);
 
