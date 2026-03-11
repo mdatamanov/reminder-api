@@ -27,6 +27,9 @@ spring:
 telegram:
   bot:
     token: "8591211856:AAGuJHIfOoAU0QoQImoHfgb5Pq4bacqGN1M"
+scheduler:
+  pool-size: 10
+
 
 
 
