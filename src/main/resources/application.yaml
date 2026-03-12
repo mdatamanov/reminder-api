@@ -27,6 +27,11 @@ spring:
 telegram:
   bot:
     token: "8591211856:AAGuJHIfOoAU0QoQImoHfgb5Pq4bacqGN1M"
+  api:
+    base-url: "https://api.telegram.org/bot"
+    methods:
+      get-updates: "/getUpdates"
+      send-message: "/sendMessage"
 scheduler:
   pool-size: 10
 

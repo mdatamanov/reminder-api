@@ -1,5 +1,6 @@
 package ru.atamanov.springproject.reminder_api.services;
 
+import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.TaskScheduler;
@@ -14,20 +15,13 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 @Service
+@AllArgsConstructor
 public class ReminderSchedulingService {
 
     private final TaskScheduler taskScheduler;
     private final EmailService emailService;
     private final ReminderRepository reminderRepository;
     private final TelegramNotificationService telegramService;
-
-    @Autowired
-    public ReminderSchedulingService(TaskScheduler taskScheduler, EmailService emailService, ReminderRepository reminderRepository, TelegramNotificationService telegramService) {
-        this.taskScheduler = taskScheduler;
-        this.emailService = emailService;
-        this.reminderRepository = reminderRepository;
-        this.telegramService = telegramService;
-    }
 
     public void scheduleReminderNotification(Reminder reminder) {
         long delayMillis = calculateDelayMillis(reminder.getRemind());

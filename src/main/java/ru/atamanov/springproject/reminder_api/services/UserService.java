@@ -1,5 +1,6 @@
 package ru.atamanov.springproject.reminder_api.services;
 
+import lombok.Builder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -8,6 +9,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.atamanov.springproject.reminder_api.database.repositories.UserRepository;
+import ru.atamanov.springproject.reminder_api.dto.Role;
 import ru.atamanov.springproject.reminder_api.models.CustomUserDetails;
 import ru.atamanov.springproject.reminder_api.models.User;
 
@@ -30,7 +32,7 @@ public class UserService implements UserDetailsService {
                 .map(user -> new CustomUserDetails(
                         user.getUsername(),
                         user.getPassword(),
-                        Collections.singletonList(new SimpleGrantedAuthority("USER")),
+                        Collections.singletonList(new SimpleGrantedAuthority(Role.USER.name())),
                         user.getId()
                 )).orElseThrow(() -> new UsernameNotFoundException("Пользователь с таким именем не найден"));
     }
@@ -42,10 +44,11 @@ public class UserService implements UserDetailsService {
     public User findOrCreateByEmail(String email) {
         return userRepository.findByEmail(email)
                 .orElseGet(() -> {
-                    User newUser = new User();
-                    newUser.setEmail(email);
-                    newUser.setUsername(email);
-                    newUser.setPassword(email);
+                    User newUser = User.builder()
+                            .email(email)
+                            .username(email)
+                            .password(email)
+                            .build();
                     return userRepository.save(newUser);
                 });
     }
