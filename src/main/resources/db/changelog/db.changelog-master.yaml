@@ -1,6 +1,7 @@
 databaseChangeLog:
   - include:
-      file: db/changelog/changeset/create-users-table.yaml
+      file: changeset/create-users-table.yaml
+      relativeToChangelogFile: true
   - include:
-      file: db/changelog/changeset/create-reminders-table.yaml
-
+      file: changeset/create-reminders-table.yaml
+      relativeToChangelogFile: true

@@ -3,40 +3,9 @@ databaseChangeLog:
       id: create-users-table
       author: Maxim Atamanov
       changes:
-        - createTable:
-            tableName: users
-            columns:
-              - column:
-                  name: id
-                  type: bigint
-                  autoIncrement: true
-                  constraints:
-                    primaryKey: true
-                    nullable: false
-
-              - column:
-                  name: username
-                  type: varchar(100)
-                  constraints:
-                    nullable: false
-                    unique: true
-
-              - column:
-                  name: password
-                  type: varchar(100)
-                  constraints:
-                    nullable: false
-
-              - column:
-                  name: email
-                  type: varchar(100)
-                  constraints:
-                    nullable: false
-                    unique: true
-
-              - column:
-                  name: telegram_username
-                  type: varchar(100)
-                  constraints:
-                    unique: true
-
+        - sqlFile:
+            path: sql/create-users-table.sql
+            relativeToChangelogFile: true
+            encoding: UTF-8
+            splitStatements: true
+            stripComments: true
