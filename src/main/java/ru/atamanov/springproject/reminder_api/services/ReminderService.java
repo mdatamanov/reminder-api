@@ -1,5 +1,6 @@
 package ru.atamanov.springproject.reminder_api.services;
 
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -8,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.atamanov.springproject.reminder_api.models.Reminder;
 import ru.atamanov.springproject.reminder_api.database.repositories.ReminderRepository;
+import ru.atamanov.springproject.reminder_api.models.User;
 
 import java.time.LocalDateTime;
 import java.util.*;
@@ -41,10 +43,22 @@ public class ReminderService {
         return reminderRepository.findById(id);
     }
 
-    public Reminder createReminder(Reminder reminder){
+    public Reminder createReminder(Reminder reminder, Integer userId) {
+        if (reminder.getUser() == null) {
+            User user = new User();
+            user.setId(userId);
+            reminder.setUser(user);
+        }
         Reminder savedReminder = reminderRepository.save(reminder);
         schedulingService.scheduleReminderNotification(savedReminder);
         return savedReminder;
+    }
+
+    @Transactional
+    public void deleteReminder(Long reminderId, Integer userId){
+        Reminder reminder = findByIdAndUserId(reminderId, userId)
+                .orElseThrow(() -> new EntityNotFoundException("Reminder not found or you don't have permission"));
+        reminderRepository.delete(reminder);
     }
 
     @Transactional
@@ -94,10 +108,25 @@ public class ReminderService {
         return reminderRepository.findByIdAndUserId(id, userId);
     }
 
-    public Reminder updateReminder(Reminder reminder){
-        reminderRepository.save(reminder);
-        return reminder;
+
+    public Reminder updateReminder(Long reminderId, Integer userId, Reminder updateData){
+        Reminder reminder = findByIdAndUserId(reminderId, userId)
+                .orElseThrow(() -> new EntityNotFoundException("Reminder not found or you don't have permission"));
+
+        if (updateData.getTitle() != null) {
+            reminder.setTitle(updateData.getTitle());
+        }
+        if (updateData.getDescription() != null) {
+            reminder.setDescription(updateData.getDescription());
+        }
+        if (updateData.getRemind() != null) {
+            reminder.setRemind(updateData.getRemind());
+        }
+
+        Reminder updatedReminder = reminderRepository.save(reminder);
+        return updatedReminder;
     }
+
 
     public Page<Reminder> filterRemindersByUser(Integer userId, LocalDateTime start, LocalDateTime end, Pageable pageable) {
         if (start != null && end != null) {
