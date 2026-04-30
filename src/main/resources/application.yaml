@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: Reminder API
+  mail:
+    username: maks.atamanov05@mail.ru
+    password: w3Yk5u0kbLsTjRdv9c9A
+    host: smtp.mail.ru
+    port: 465
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/reminder_db
+    username: postgres
+    password: postgres
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://accounts.google.com
+  liquibase:
+    enabled: true
+telegram:
+  bot:
+    token: "8591211856:AAGuJHIfOoAU0QoQImoHfgb5Pq4bacqGN1M"
+  api:
+    base-url: "https://api.telegram.org/bot"
+    methods:
+      get-updates: "/getUpdates"
+      send-message: "/sendMessage"
+scheduler:
+  pool-size: 10
+
+app:
+  mail:
+    from: maks.atamanov05@mail.ru
+
+
+
+
+
+
+
+
+
